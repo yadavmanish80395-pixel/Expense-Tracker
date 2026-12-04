@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker | Personal Finance</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Expense<span>Track</span></h2>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#addTransaction" class="nav-link">Add Transaction</a>
+                <a href="#transactions" class="nav-link">Transactions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Personal Finance Manager
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Dashboard Header -->
+            <header class="header" id="dashboard">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage your income and expenses</p>
+                </div>
+
+                <button id="openFormBtn" class="primary-button">
+                    + Add Transaction
+                </button>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+
+                <div class="summary-card balance-card">
+                    <p>Total Balance</p>
+                    <h2 id="totalBalance">₹0.00</h2>
+                </div>
+
+                <div class="summary-card income-card">
+                    <p>Total Income</p>
+                    <h2 id="totalIncome">₹0.00</h2>
+                </div>
+
+                <div class="summary-card expense-card">
+                    <p>Total Expense</p>
+                    <h2 id="totalExpense">₹0.00</h2>
+                </div>
+
+            </section>
+
+            <!-- Add Transaction Form -->
+            <section class="form-section" id="addTransaction">
+
+                <h2>Add Transaction</h2>
+
+                <form id="transactionForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="transactionTitle">
+                                Transaction Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="transactionTitle"
+                                placeholder="Example: Pocket Money"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transactionAmount">
+                                Amount (₹)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="transactionAmount"
+                                placeholder="Enter amount"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transactionType">
+                                Transaction Type
+                            </label>
+
+                            <select id="transactionType" required>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transactionCategory">
+                                Category
+                            </label>
+
+                            <select id="transactionCategory" required>
+                                <option value="Food">Food</option>
+                                <option value="Education">Education</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Health">Health</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Pocket Money">Pocket Money</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transactionDate">
+                                Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="transactionDate"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Save Transaction
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelEditBtn"
+                        class="secondary-button"
+                    >
+                        Cancel
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Expense Chart -->
+            <section class="chart-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Expense Breakdown</h2>
+                        <p>Category-wise spending overview</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+
+                <p id="chartEmptyMessage" class="chart-empty">
+                    Add an expense to see your chart.
+                </p>
+
+            </section>
+
+            <!-- Transaction History -->
+            <section class="transactions-section" id="transactions">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Your income and expense history</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList"></tbody>
+                    </table>
+
+                    <p id="emptyMessage" class="empty-message">
+                        No transactions yet. Add your first transaction!
+                    </p>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                ExpenseTrack | Built with HTML, CSS and JavaScript
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Chart.js library must load before script.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
